@@ -1,18 +1,50 @@
-/*
- * A TUI digital watch emulator.
+/*!
+ * A simple digital watch emulator for the terminal.
  *
- * Author: Avuyile Mgxotshwa
- * Date: 10 October 2026
- * License: Refer to LICENSE file
+ * ## Created
+ * - Author: Avuyile Mgxotshwa
+ * - Date: 10 October 2026
  *
- * Contributors:
+ * ## Contributors
  * - Avuyile Mgxotshwa <mavu072@noreply.codeberg.org>
+ *
+ * ## Licence
+ * Refer to LICENSE file.
  */
 
+use color_eyre::eyre::Result;
+
 mod init;
+mod input;
+mod terminal;
 
-fn main() {
-    println!("Starting up...");
-
+fn main() -> Result<()> {
     init::print_help();
+
+    let term = terminal::Terminal::init()?;
+    let mut input = input::Input::new();
+
+    // program loop
+    while !input.quit {
+        // read terminal input
+        let events = term.read_events()?;
+        input.update(&events);
+
+        if input.reset {
+            println!("A pressed");
+        }
+        if input.light {
+            println!("B pressed");
+        }
+        if input.mode {
+            println!("C pressed");
+        }
+        if input.start {
+            println!("D pressed");
+        }
+    }
+
+    println!(">>>>> Gracefully shutting down...");
+
+    Ok(())
 }
