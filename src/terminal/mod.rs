@@ -23,7 +23,7 @@ impl Terminal {
     /// place to perform work and declare values that are needed when initialising the terminal.
     pub fn init() -> Result<Self> {
         let mut stdout = std::io::stdout();
-        execute!(stdout, Print("Initialising terminal"))
+        execute!(stdout, Print("Initialising terminal...\n"))
             .wrap_err("Failed to initialise terminal")?;
 
         Ok(Self)
