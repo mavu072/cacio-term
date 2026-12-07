@@ -14,6 +14,7 @@
 
 use color_eyre::eyre::Result;
 
+mod datetime;
 mod init;
 mod input;
 mod terminal;
@@ -23,6 +24,7 @@ fn main() -> Result<()> {
 
     let term = terminal::Terminal::init()?;
     let mut input = input::Input::new();
+    println!("Listening for input...");
 
     // program loop
     while !input.quit {

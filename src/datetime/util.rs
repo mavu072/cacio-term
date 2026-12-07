@@ -11,21 +11,6 @@ pub const DEFAULT_HOUR_FORMAT: i8 = 24;
 const DATE_FORMAT_24H: &'static str = "%H:%M:%S";
 const DATE_FORMAT_12H: &'static str = "%I:%M:%S %p";
 
-/// Collection of string for the date & time values for display
-pub struct FullDateTime(String, String, String, String, String);
-
-pub fn get_current_full_date_time(hour_format: i8) -> FullDateTime {
-    let now = Local::now();
-
-    FullDateTime(
-        fmt_time(now, hour_format),
-        fmt_day(now),
-        fmt_date(now),
-        fmt_month(now),
-        fmt_year(now),
-    )
-}
-
 /// Return only the hours, minutes and seconds from a DateTime object.
 pub fn fmt_time(dt: DateTime<Local>, hour_format: i8) -> String {
     let user_format = if hour_format == 12 {
