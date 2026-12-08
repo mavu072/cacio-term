@@ -18,6 +18,7 @@ mod datetime;
 mod init;
 mod input;
 mod terminal;
+mod timekeeping;
 
 fn main() -> Result<()> {
     init::print_help();
@@ -32,6 +33,10 @@ fn main() -> Result<()> {
         let events = term.read_events()?;
         input.update(&events);
 
+        // timekeeping
+        let dt_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
+        timekeeping::init(dt_input);
+
         if input.reset {
             println!("A pressed");
         }
@@ -43,6 +48,9 @@ fn main() -> Result<()> {
         }
         if input.start {
             println!("D pressed");
+        }
+        if input.quit {
+            println!("Esc/Q pressed");
         }
     }
 
