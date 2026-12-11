@@ -33,14 +33,6 @@ impl CustomClock {
 
 // functionality
 impl CustomClock {
-    /// Start clock ticking.
-    pub fn init(&mut self) {
-        loop {
-            self.tick();
-            println!("{:?}", &self.clock_as_str());
-        }
-    }
-
     /// Advances the time by 0.1 millisecond / 100 microsecond.
     /// This simulates a 1-second tick on a clock.
     ///

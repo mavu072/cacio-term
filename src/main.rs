@@ -26,15 +26,17 @@ fn main() -> Result<()> {
     let mut input = input::Input::new();
     println!("Listening for input...");
 
+    let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
+    let mut clock = datetime::clock::CustomClock::new(&date_time_input);
+
     // program loop
     while !input.quit {
         // read terminal input
         let events = term.read_events()?;
         input.update(&events);
 
-        let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
-        let mut clock = datetime::clock::CustomClock::new(&date_time_input);
-        clock.init();
+        clock.tick();
+        println!("{:?}", &clock.clock_as_str());
 
         if input.reset {
             println!("A pressed");
