@@ -20,7 +20,12 @@ mod input;
 mod terminal;
 
 fn main() -> Result<()> {
-    init::print_help();
+    let flags: Vec<String> = env::args().collect();
+
+    // cargo run -- help
+    if flags.contains(&String::from("help")) {
+        init::print_help();
+    }
 
     let term = terminal::Terminal::init()?;
     let mut input = input::Input::new();
