@@ -1,5 +1,5 @@
 /*!
- * A module for date & time related functions.
+ * Date and time utility.
  */
 
 // use chrono::{DateTime, Local};

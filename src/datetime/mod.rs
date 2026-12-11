@@ -1,5 +1,5 @@
 /*!
- * An interface that manages the state of the date and time.
+ * An interface for storing the captured state for the date and time.
  */
 
 use chrono::{NaiveDate, NaiveDateTime};
