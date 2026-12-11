@@ -18,7 +18,6 @@ mod datetime;
 mod init;
 mod input;
 mod terminal;
-mod timekeeping;
 
 fn main() -> Result<()> {
     init::print_help();
@@ -33,9 +32,9 @@ fn main() -> Result<()> {
         let events = term.read_events()?;
         input.update(&events);
 
-        // timekeeping
-        let dt_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
-        timekeeping::init(dt_input);
+        let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
+        let mut clock = datetime::clock::CustomClock::new(&date_time_input);
+        clock.init();
 
         if input.reset {
             println!("A pressed");

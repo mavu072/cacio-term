@@ -2,34 +2,12 @@
  * An interface that manages the state of the date and time.
  */
 
-use chrono::{Duration, NaiveDateTime};
+use chrono::{NaiveDate, NaiveDateTime};
 
-mod util;
+pub mod clock;
+pub mod util;
 
-pub struct CustomDateTime {
-    datetime: NaiveDateTime,
-}
-
-impl CustomDateTime {
-    pub fn new(dt: NaiveDateTime) -> Self {
-        CustomDateTime { datetime: dt }
-    }
-
-    /// Advances the time by 0.1 millisecond / 100 microsecond.
-    /// This simulates a 1-second tick on a clock.
-    ///
-    /// Why 0.1ms?
-    /// I tried this with 1ms and time moved faster in the realword, and 5 minutes passed in seconds.
-    pub fn advance_time(&mut self) {
-        self.datetime = self.datetime + Duration::microseconds(100);
-    }
-
-    pub fn read_time(&self) -> String {
-        self.datetime.format(util::DATE_FORMAT_24H).to_string()
-    }
-}
-
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub struct DateTimeInput {
     year: i32,
     month: u32,
@@ -39,7 +17,9 @@ pub struct DateTimeInput {
     sec: u32,
 }
 
+// functionality
 impl DateTimeInput {
+    /// Constructs a `DateTimeInput` from given arguments.
     pub fn new(sec: u32, min: u32, hour: u32, day: u32, month: u32, year: i32) -> Self {
         DateTimeInput {
             sec,
@@ -50,9 +30,18 @@ impl DateTimeInput {
             year,
         }
     }
+
+    /// Makes a `NaiveDateTime` from current `DateTimeInput`.
+    pub fn to_naive_date_time(&self) -> NaiveDateTime {
+        NaiveDate::from_ymd_opt(self.year, self.month, self.day)
+            .unwrap()
+            .and_hms_opt(self.hour, self.min, self.sec)
+            .unwrap()
+    }
 }
 
 // Getters
+#[allow(dead_code)]
 impl DateTimeInput {
     pub fn sec(&self) -> u32 {
         self.sec
