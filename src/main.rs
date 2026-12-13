@@ -54,9 +54,6 @@ fn main() -> Result<()> {
     // `Mutex` wraps the data so we can safely mutate it using locks to prevent races.
 
     let app = Arc::new(Mutex::new(App::default()));
-    let term = Arc::new(terminal::Terminal::init()?);
-    let input = Arc::new(Mutex::new(input::Input::new()));
-
     let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
     let clock = Arc::new(Mutex::new(clock::CustomClock::new(&date_time_input)));
 
@@ -81,21 +78,22 @@ fn main() -> Result<()> {
         });
         thread_handles.push(clock_thread);
     }
+
     // Thread 2 -- Updates app & input state and reads the clock state.
     {
+        let term = terminal::Terminal::init()?;
+        let mut input = input::Input::new();
         println!("Listening for input...");
 
         // thread-safe wrappers
         let app_wrapper = Arc::clone(&app);
-        let term_wrapper = Arc::clone(&term);
-        let input_wrapper = Arc::clone(&input);
         let clock_wrapper = Arc::clone(&clock);
         // thread spawn
         let input_thread = thread::spawn(move || -> Result<()> {
-            let mut input = input_wrapper.lock().unwrap();
+            // let mut input = input_wrapper.lock().unwrap();
             while !input.quit {
                 // read terminal input
-                let events = term_wrapper.read_events()?;
+                let events = term.read_events()?;
                 input.update(&events);
 
                 if input.reset {
@@ -130,7 +128,7 @@ fn main() -> Result<()> {
         handle.join().unwrap()?;
     }
 
-    println!(">>>>> Gracefully shutting down...");
+    println!(">>>>> Gracefully shutting down! >>>>>");
 
     Ok(())
 }
