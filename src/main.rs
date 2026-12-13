@@ -34,12 +34,15 @@ fn main() -> Result<()> {
         init::print_help();
     }
 
+    // Thread Safety:
+    // `Arc` wraps an object so multiple threads can access it without ownership conflicts.
+    // `Mutex` wraps the data so we can safely mutate it.
+
     let term = terminal::Terminal::init()?;
     let mut input = input::Input::new();
 
     let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
-    // `Arc` wraps the obj so multiple threads can access it without ownership conflicts.
-    // `Mutex` wraps the data so we can safely mutate it.
+
     let clock = Arc::new(Mutex::new(datetime::clock::CustomClock::new(
         &date_time_input,
     )));
