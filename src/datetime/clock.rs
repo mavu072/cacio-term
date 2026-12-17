@@ -2,7 +2,8 @@
  * Manage the clock time.
  */
 
-use chrono::{Duration, NaiveDateTime};
+use chrono::NaiveDateTime;
+use std::time::Instant;
 
 use crate::datetime::DateTimeInput;
 use crate::datetime::util;
@@ -11,13 +12,13 @@ use crate::datetime::util;
 pub struct CustomClock {
     /// A live clock derived from the custom date time set by the user.
     clock: NaiveDateTime,
-    // A custom date time from user input.
-    //
-    // The user sets the time as they would on a real digital watch.
-    // This value is user controlled and can be based on any timezone.
-    // This value is the starting point of the clock. Naturally, it is
-    // never written to once initialized, it is only used to derive the clock.
-    // datetime: DateTimeInput,
+    /// A monotonic clock moves one direction - forward.
+    ///
+    /// Read from the system time using the hardware's quarzt crystal like a real watch.
+    /// This value is captured when an instance of this object is initially created, it
+    /// is never updated but only read from to calculate the elapsed time for incrementing
+    /// the live clock.
+    monotonic_clock: Instant,
 }
 
 // constructors
@@ -26,24 +27,23 @@ impl CustomClock {
     pub fn new(date_time_input: &DateTimeInput) -> Self {
         CustomClock {
             clock: date_time_input.to_naive_date_time(),
-            // datetime: date_time_input.to_owned(),
+            monotonic_clock: Instant::now(),
         }
     }
 }
 
 // functionality
 impl CustomClock {
-    /// Advances the time by 0.1 millisecond / 100 microsecond.
-    /// This simulates a 1-second tick on a clock.
-    ///
-    /// Why 0.1ms?
-    /// I tried this with 1ms and time moved way faster in the realword, and 5 minutes passed by in mere seconds.
-    pub fn tick(&mut self) {
-        self.clock = self.clock + Duration::microseconds(100);
+    /// Increments the live clock by the elapsed time.
+    pub fn update(&mut self) {
+        let elapsed = Instant::now() - self.monotonic_clock;
+        self.clock = self.clock + elapsed;
+        // dbg!(&self, &elapsed);
     }
 
     /// Returns current clock time as a formatted string.
-    pub fn clock_as_str(&self) -> String {
+    pub fn clock_as_str(&mut self) -> String {
+        self.update();
         self.clock.format(util::DATE_FORMAT_24H).to_string()
     }
 }
