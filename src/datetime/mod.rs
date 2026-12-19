@@ -5,6 +5,7 @@
 use chrono::{NaiveDate, NaiveDateTime};
 
 pub mod clock;
+pub mod tests;
 pub mod util;
 
 #[derive(Debug, Clone, Copy)]
