@@ -7,6 +7,16 @@
  * **Note:** It is up to the caller to decide which operations to call.
  */
 
+/// Checks CLI arguments and calls flag handlers.
+pub fn cli_args() {
+    let flags: Vec<String> = std::env::args().collect();
+
+    // cargo run -- help
+    if flags.contains(&String::from("--help")) || flags.contains(&String::from("-h")) {
+        print_help();
+    }
+}
+
 /// Prints the help manual to the terminal.
 pub fn print_help() {
     print!("{}", ansi_styled_text(include_str!("../assets/help.txt")));

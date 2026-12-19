@@ -14,7 +14,6 @@
 
 use crate::datetime::clock;
 use color_eyre::eyre::Result;
-use std::env;
 
 mod datetime;
 mod init;
@@ -22,12 +21,7 @@ mod input;
 mod terminal;
 
 fn main() -> Result<()> {
-    let flags: Vec<String> = env::args().collect();
-
-    // cargo run -- help
-    if flags.contains(&String::from("help")) {
-        init::print_help();
-    }
+    init::cli_args();
 
     let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
     let mut clock = clock::CustomClock::new(&date_time_input);
