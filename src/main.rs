@@ -24,7 +24,7 @@ fn main() -> Result<()> {
     init::cli_args();
 
     let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
-    let mut clock = clock::Clock::new(&date_time_input);
+    let mut clock = clock::Clock::new(&date_time_input, clock::HourFormat::TwelveHour);
 
     let term = terminal::Terminal::init()?;
     let mut input = input::Input::new();

@@ -4,12 +4,9 @@
 
 // use chrono::{DateTime, Local};
 
-// Default Hour Format
-// pub const DEFAULT_HOUR_FORMAT: i8 = 24;
-
 // %H:%M:%S = Hours, minutes, and seconds
-pub const DATE_FORMAT_24H: &'static str = "%H:%M:%S";
-// pub const DATE_FORMAT_12H: &'static str = "%I:%M:%S %p";
+pub const TIME_12H_FORMAT: &'static str = "%I:%M:%S %p";
+pub const TIME_24H_FORMAT: &'static str = "%H:%M:%S";
 
 // /// Return only the hours, minutes and seconds from a DateTime object.
 // pub fn fmt_time(dt: DateTime<Local>, hour_format: i8) -> String {
