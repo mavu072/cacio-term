@@ -8,6 +8,7 @@ use crate::datetime::util;
 use chrono::NaiveDateTime;
 use std::time::Instant;
 
+#[allow(dead_code)]
 #[derive(Debug)]
 pub enum HourFormat {
     TwelveHour,
@@ -47,16 +48,14 @@ impl Clock {
 impl Clock {
     /// Calculates the current date & time.
     ///
+    /// How:
     /// Uses the start monotonic instant to calculate the elapsed duration since the clock initialized.
     /// The elapsed duration is added to the user_datetime input captured at initialization.
     ///
-    /// Example: User sets time to 19:30, the `start_monotonic_instant` and `user_datetime` is also 19:30,
-    /// after 30min, the `current_monotonic_instant` is also 30min. This function adds the 30min to the
-    /// `user_datetime` to get the current time.
+    /// Example: User defines their local time as 19:30, the `start_monotonic_instant` and `user_datetime` captures 19:30.
+    /// After 30min, the time is 20:00. This function adds the 30min elapsed to the `user_datetime` which is the current time.
     pub fn current_datetime(&mut self) -> NaiveDateTime {
-        let current_monotonic_instant = Instant::now();
-        let elapsed_duration = current_monotonic_instant - self.start_monotonic_instant;
-        self.user_datetime + elapsed_duration
+        self.user_datetime + self.start_monotonic_instant.elapsed()
     }
 
     /// Returns current clock time as a formatted string.
