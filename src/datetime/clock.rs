@@ -37,7 +37,7 @@ impl Clock {
     /// Constructs a new Custom Date Time.
     pub fn new(date_time_input: &DateTimeInput, hour_fmt: HourFormat) -> Self {
         Clock {
-            user_datetime: date_time_input.to_naive_date_time(),
+            user_datetime: date_time_input.as_naive_date_time(),
             user_hour_format: hour_fmt,
             start_monotonic_instant: Instant::now(),
         }

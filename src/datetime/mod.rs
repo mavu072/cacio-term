@@ -33,7 +33,7 @@ impl DateTimeInput {
     }
 
     /// Makes a `NaiveDateTime` from current `DateTimeInput`.
-    pub fn to_naive_date_time(&self) -> NaiveDateTime {
+    pub fn as_naive_date_time(&self) -> NaiveDateTime {
         NaiveDate::from_ymd_opt(self.year, self.month, self.day)
             .unwrap()
             .and_hms_opt(self.hour, self.min, self.sec)
