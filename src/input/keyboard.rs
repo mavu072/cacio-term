@@ -10,7 +10,7 @@ use crate::input::InputState;
 
 /// The **Keyboard** struct/object updates the state and maintains a "held down" state for some keys,
 /// since the keyboard events don't manage that for us.
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct Keyboard {
     state: InputState,
 }

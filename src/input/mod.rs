@@ -11,7 +11,7 @@ use crate::input::keyboard::Keyboard;
 
 mod keyboard;
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct Input {
     /// Holding / Pressed A
     pub reset: bool,
@@ -47,7 +47,7 @@ impl Input {
     }
 }
 
-#[derive(Default, Clone, Copy)]
+#[derive(Debug, Default, Clone, Copy)]
 pub struct InputState {
     pub reset: bool,
     pub light: bool,
@@ -57,7 +57,7 @@ pub struct InputState {
 }
 
 impl InputState {
-    // clear one-shot key presses (those not required for held down behaviour)
+    /// clear one-shot key presses (those not required for held down behaviour)
     fn clear_pressed(&mut self) {
         self.light = false;
         self.mode = false;
