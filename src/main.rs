@@ -15,6 +15,7 @@
 use crate::datetime::clock;
 use color_eyre::eyre::Result;
 
+mod app;
 mod datetime;
 mod init;
 mod input;
@@ -23,6 +24,8 @@ mod terminal;
 fn main() -> Result<()> {
     init::cli_args();
 
+    let app = app::App::default();
+
     let date_time_input = datetime::DateTimeInput::new(0, 0, 0, 7, 12, 2026);
     let mut clock = clock::Clock::new(&date_time_input, clock::HourFormat::TwelveHour);
 
@@ -30,7 +33,6 @@ fn main() -> Result<()> {
     let mut input = input::Input::new();
     println!("Listening for input...");
 
-    // let mut input = input_wrapper.lock().unwrap();
     while !input.quit {
         // read terminal input
         let events = term.read_events()?;
@@ -38,6 +40,7 @@ fn main() -> Result<()> {
 
         if input.reset {
             println!("A pressed");
+            dbg!(&input.key_held.held_instant.elapsed());
         }
         if input.light {
             println!("B pressed");

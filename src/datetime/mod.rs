@@ -9,6 +9,16 @@ pub mod tests;
 pub mod util;
 
 #[derive(Debug, Clone, Copy)]
+pub enum FocusedUnitInput {
+    Year,
+    Month,
+    Day,
+    Hour,
+    Minute,
+    Second,
+}
+
+#[derive(Debug, Clone, Copy)]
 pub struct DateTimeInput {
     pub year: i32,
     pub month: u32,
@@ -16,6 +26,8 @@ pub struct DateTimeInput {
     pub hour: u32,
     pub min: u32,
     pub sec: u32,
+    // Link focused input
+    pub focused_unit: Option<FocusedUnitInput>,
 }
 
 // functionality
@@ -29,6 +41,7 @@ impl DateTimeInput {
             day,
             month,
             year,
+            focused_unit: None,
         }
     }
 

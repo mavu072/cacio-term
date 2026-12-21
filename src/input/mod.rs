@@ -5,9 +5,9 @@
  * so that callers don't concern themselves with the input source, and only handle the events.
  */
 
-use crossterm::event::KeyEvent;
-
 use crate::input::keyboard::Keyboard;
+use crossterm::event::KeyEvent;
+use std::time::Instant;
 
 mod keyboard;
 
@@ -23,6 +23,8 @@ pub struct Input {
     pub start: bool,
     /// Pressed Esc or Q
     pub quit: bool,
+    /// Key held state
+    pub key_held: KeyHeldState,
     /// Links keyboard input method
     keyboard: Keyboard,
 }
@@ -44,6 +46,9 @@ impl Input {
         self.light = keyboard.light;
         self.mode = keyboard.mode;
         self.quit = keyboard.quit;
+
+        // held down duration
+        self.key_held = keyboard.key_held;
     }
 }
 
@@ -54,6 +59,7 @@ pub struct InputState {
     pub mode: bool,
     pub start: bool,
     pub quit: bool,
+    pub key_held: KeyHeldState,
 }
 
 impl InputState {
@@ -61,5 +67,24 @@ impl InputState {
     fn clear_pressed(&mut self) {
         self.light = false;
         self.mode = false;
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct KeyHeldState {
+    pub held_instant: Instant,
+}
+
+impl KeyHeldState {
+    pub fn reset_held(&mut self) {
+        self.held_instant = Instant::now();
+    }
+}
+
+impl Default for KeyHeldState {
+    fn default() -> Self {
+        KeyHeldState {
+            held_instant: Instant::now(),
+        }
     }
 }

@@ -4,9 +4,8 @@
  * The **Keyboard** module captures a keyboard event and stores it in the input state.
  */
 
-use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
-
 use crate::input::InputState;
+use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
 
 /// The **Keyboard** struct/object updates the state and maintains a "held down" state for some keys,
 /// since the keyboard events don't manage that for us.
@@ -23,6 +22,10 @@ impl Keyboard {
         for key in events {
             let is_down = key.kind != KeyEventKind::Release;
             let is_pressed = key.kind == KeyEventKind::Press;
+
+            if is_pressed {
+                self.state.key_held.reset_held();
+            }
 
             match key.code {
                 KeyCode::Char('a' | 'A') => {
