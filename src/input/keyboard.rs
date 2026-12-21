@@ -22,7 +22,7 @@ impl Keyboard {
 
         for key in events {
             let is_down = key.kind != KeyEventKind::Release;
-            let is_pressed = key.kind != KeyEventKind::Press;
+            let is_pressed = key.kind == KeyEventKind::Press;
 
             match key.code {
                 KeyCode::Char('a' | 'A') => {
