@@ -14,17 +14,18 @@
 
 use color_eyre::eyre::Result;
 
+mod datetime;
 mod init;
 mod input;
 mod terminal;
 
 fn main() -> Result<()> {
-    init::print_help();
+    init::cli_args();
 
     let term = terminal::Terminal::init()?;
     let mut input = input::Input::new();
+    println!("Listening for input...");
 
-    // program loop
     while !input.quit {
         // read terminal input
         let events = term.read_events()?;
@@ -42,9 +43,12 @@ fn main() -> Result<()> {
         if input.start {
             println!("D pressed");
         }
+        if input.quit {
+            println!("Esc/Q pressed");
+        }
     }
 
-    println!(">>>>> Gracefully shutting down...");
+    println!(">>>>> Gracefully shutting down! >>>>>");
 
     Ok(())
 }
