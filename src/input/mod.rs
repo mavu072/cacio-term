@@ -5,9 +5,8 @@
  * so that callers don't concern themselves with the input source, and only handle the events.
  */
 
-use crossterm::event::KeyEvent;
-
 use crate::input::keyboard::Keyboard;
+use crossterm::event::KeyEvent;
 
 mod keyboard;
 

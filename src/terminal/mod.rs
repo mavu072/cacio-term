@@ -5,14 +5,13 @@
  * It will probably communicate with the TUI at some point.
  */
 
-use std::time::Duration;
-
 use color_eyre::eyre::{Context, Result};
 use crossterm::{
     event::{self, Event, KeyEvent},
     execute,
     style::Print,
 };
+use std::time::Duration;
 
 pub struct Terminal;
 

@@ -5,8 +5,8 @@
 use chrono::{NaiveDate, NaiveDateTime};
 
 pub mod clock;
-pub mod tests;
-pub mod util;
+mod tests;
+mod util;
 
 #[derive(Debug, Clone, Copy)]
 pub struct DateTimeInput {
